@@ -186,6 +186,15 @@ The same run also writes a generated Mermaid file:
 
 [outputs/run_trace_fail_then_recover.flow.md](outputs/run_trace_fail_then_recover.flow.md)
 
+The visual sequence for that trace is:
+
+| Observation | Image | Meaning |
+| --- | --- | --- |
+| `img1.png` | ![Observation 1](imgs/fail_then_recover_seq/img1.png) | All blocks are separate. |
+| `img2.png` | ![Observation 2](imgs/fail_then_recover_seq/img2.png) | Green is stacked on yellow; white remains separate. |
+| `img3.png` | ![Observation 3](imgs/fail_then_recover_seq/img3.png) | Verification fails: white is fallen or leaning beside the stack. |
+| `img4.png` | ![Observation 4](imgs/fail_then_recover_seq/img4.png) | Recovery succeeds: white is stacked on green, green on yellow. |
+
 ## Code Structure
 
 The main file is `src/block_stacking_agent.py`.

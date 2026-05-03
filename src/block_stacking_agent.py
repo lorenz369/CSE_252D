@@ -710,7 +710,7 @@ def mermaid_escape(text: str) -> str:
     return text.replace('"', "'").replace("\n", " ")
 
 
-def build_flow_diagram(instruction: str, events: list[AgentEvent]) -> str:
+def build_flow_diagram(instruction: str, events: list[AgentEvent], base_dir: Path = Path(".")) -> str:
     lines = [
         "```mermaid",
         "flowchart TD",
@@ -754,7 +754,30 @@ def build_flow_diagram(instruction: str, events: list[AgentEvent]) -> str:
             previous = current
 
     lines.append("```")
+    lines.extend(build_observation_image_strip(events, base_dir))
     return "\n".join(lines)
+
+
+def build_observation_image_strip(events: list[AgentEvent], base_dir: Path) -> list[str]:
+    if not events:
+        return []
+
+    lines = ["", "## Observation Images", ""]
+    for idx, event in enumerate(events, start=1):
+        image_path = event.observation.image_path
+        image_name = Path(image_path).name
+        image_link = str(Path(image_path).resolve())
+        lines.extend(
+            [
+                f"### Observation {idx}: `{image_name}`",
+                "",
+                f"![Observation {idx}: {image_name}]({image_link})",
+                "",
+                event.observation.state_description,
+                "",
+            ]
+        )
+    return lines
 
 
 def load_local_env(path: Path = Path(".env")) -> None:
@@ -818,7 +841,7 @@ def write_outputs(
 
     diagram_out = args.diagram_out or args.json_out.with_suffix(".flow.md")
     diagram_out.parent.mkdir(parents=True, exist_ok=True)
-    diagram_out.write_text(build_flow_diagram(instruction, events) + "\n", encoding="utf-8")
+    diagram_out.write_text(build_flow_diagram(instruction, events, diagram_out.parent) + "\n", encoding="utf-8")
     return diagram_out
 
 
