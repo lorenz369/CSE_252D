@@ -1,0 +1,1 @@
+Stack the 3 blocks into a tower. Yellow on bottom, green in middle, white on top.
